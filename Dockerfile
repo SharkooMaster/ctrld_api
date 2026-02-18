@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY . /app
 
+# Build static assets for admin + API docs (served by WhiteNoise)
+RUN DJANGO_DEBUG=0 python manage.py collectstatic --noinput
+
 # Create non-root user
 RUN useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
