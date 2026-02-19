@@ -153,6 +153,9 @@ STORAGES = {
 CORS_ALLOWED_ORIGINS = [
     "https://775dc759-1857-44c7-a39f-b5d9e250ab04.lovableproject.com",
     "https://ctrld.lovable.app",
+    "https://www.ctrld.tech",
+    "https://dev.ctrld.tech",
+    "https://ctrld.tech",
 ]
 # Local dev frontends (Vite/CRA/etc.) typically run on varying ports.
 # Allow localhost and 127.0.0.1 on any port in DEBUG.
@@ -161,8 +164,9 @@ if DEBUG:
         r"^http://localhost:\d+$",
         r"^http://127\.0\.0\.1:\d+$",
     ]
-# If you use cookie-based auth / `credentials: "include"`, set this True.
-CORS_ALLOW_CREDENTIALS = False
+# If your frontend uses `credentials: "include"` / cookies, this must be True.
+# (Works with our explicit origin allowlist above.)
+CORS_ALLOW_CREDENTIALS = True
 
 # If you're behind an HTTPS reverse proxy (nginx, traefik, cloud load balancer),
 # this makes Django treat proxied HTTPS requests as secure.
